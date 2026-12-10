@@ -89,6 +89,7 @@ const LIVE_NOTIFICATIONS = [
 // --- Layout ---
 function Layout({ children, cartItems, orderPlaced }) {
   const [showAuth, setShowAuth] = useState(false);
+  const [showCaseStudy, setShowCaseStudy] = useState(false);
   const [tickerIdx, setTickerIdx] = useState(0);
   const [tickerVisible, setTickerVisible] = useState(true);
   const location = useLocation();
@@ -146,6 +147,9 @@ function Layout({ children, cartItems, orderPlaced }) {
             {cartItems.length > 0 && <div className="cart-badge">{cartItems.length}</div>}
             <span>Cart</span>
           </Link>
+          <button className="nav-item" onClick={() => setShowCaseStudy(true)} style={{color: 'var(--primary)', fontWeight: 700}}>
+            <Award size={20} /><span>Case Study</span>
+          </button>
           <button className="nav-item" onClick={() => setShowAuth(true)}>
             <User size={20} /><span>Sign In</span>
           </button>
@@ -225,6 +229,43 @@ function Layout({ children, cartItems, orderPlaced }) {
       </footer>
 
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
+      {showCaseStudy && (
+        <div className="modal-overlay" onClick={() => setShowCaseStudy(false)} style={{position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem'}}>
+          <div onClick={e => e.stopPropagation()} style={{background: '#141418', color: '#fff', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '20px', maxWidth: '640px', width: '100%', padding: '1.75rem', boxShadow: '0 24px 60px rgba(0,0,0,0.6)', maxHeight: '85vh', overflowY: 'auto'}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem'}}>
+              <div>
+                <span style={{fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.2px', color: 'var(--primary)'}}>Product &amp; BA Portfolio Case Study</span>
+                <h2 style={{fontSize: '1.4rem', fontWeight: 800, margin: '0.2rem 0 0'}}>CravelNest — Hyperlocal Food &amp; Quick-Commerce</h2>
+              </div>
+              <button onClick={() => setShowCaseStudy(false)} style={{background: 'rgba(255,255,255,0.08)', border: 'none', color: '#fff', borderRadius: '10px', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><X size={16} /></button>
+            </div>
+            <p style={{color: '#b3b3c2', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem'}}>
+              Designed and built by <strong>Shivam Aditya</strong> (IT Business Analyst &amp; Data Analyst, 4+ yrs exp) as an end-to-end hyperlocal eCommerce prototype demonstrating product discovery, dynamic catalogue filtering, cart/checkout, and 21-minute SLA fulfilment.
+            </p>
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem', marginBottom: '1.25rem'}}>
+              <div style={{background: 'rgba(255,255,255,0.04)', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)'}}>
+                <div style={{fontSize: '0.72rem', color: '#999', textTransform: 'uppercase'}}>Order Journey</div>
+                <div style={{fontSize: '0.95rem', fontWeight: 700, marginTop: '0.25rem'}}>8-Step E2E Flow</div>
+                <div style={{fontSize: '0.78rem', color: '#aaa', marginTop: '0.2rem'}}>Discovery → Cart → Checkout → OMS → Fulfilment</div>
+              </div>
+              <div style={{background: 'rgba(255,255,255,0.04)', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)'}}>
+                <div style={{fontSize: '0.72rem', color: '#999', textTransform: 'uppercase'}}>Dual Modes</div>
+                <div style={{fontSize: '0.95rem', fontWeight: 700, marginTop: '0.25rem'}}>Food + QuickMart</div>
+                <div style={{fontSize: '0.78rem', color: '#aaa', marginTop: '0.2rem'}}>20–30m Food &amp; 10–15m Instadrop SLA</div>
+              </div>
+              <div style={{background: 'rgba(255,255,255,0.04)', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)'}}>
+                <div style={{fontSize: '0.72rem', color: '#999', textTransform: 'uppercase'}}>BA Artifacts</div>
+                <div style={{fontSize: '0.95rem', fontWeight: 700, marginTop: '0.25rem'}}>BRD · User Stories</div>
+                <div style={{fontSize: '0.78rem', color: '#aaa', marginTop: '0.2rem'}}>Acceptance Criteria, API Mapping &amp; KPIs</div>
+              </div>
+            </div>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.9rem', borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: '0.82rem', color: '#aaa'}}>
+              <span>Stack: React 19 · Vite · REST APIs · Live Weather</span>
+              <a href="https://linkedin.com/in/itsshivam-aditya" target="_blank" rel="noreferrer" style={{color: 'var(--primary)', fontWeight: 700, textDecoration: 'none'}}>Connect on LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+      )}
       
       {/* Voice Agent rendered only when inside the app */}
       <elevenlabs-convai agent-id="agent_3301m3dc7dt4eksvtzs54z51kq46"></elevenlabs-convai>
