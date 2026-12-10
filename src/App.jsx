@@ -360,6 +360,9 @@ function Home({ addToCart }) {
             <div className="badge">
               <Heart size={14} fill="currentColor" /> CRAVE IT. NEST IT. TASTE THE BEST.
             </div>
+            <div className="badge" style={{background: 'rgba(255,75,43,0.12)', borderColor: 'rgba(255,75,43,0.35)', color: '#ff6b4a'}}>
+              <Sparkles size={14} /> PORTFOLIO PROTOTYPE • BY SHIVAM ADITYA
+            </div>
             {weather && (
               <div className="badge" style={{textTransform: 'none', letterSpacing: 'normal'}}>
                 {weather.temperature > 30 ? <Sun size={14}/> : <CloudRain size={14}/>}
