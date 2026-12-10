@@ -126,7 +126,7 @@ function Layout({ children, cartItems, orderPlaced }) {
             <img src="/logo-mark.svg" alt="CravelNest Logo" className="logo-img" />
             <div className="logo-text">
               <div className="logo">Cravel<span className="logo-accent">Nest</span></div>
-              <div className="tagline">An Initiative by Aditya Shivam's World</div>
+              <div className="tagline">A Hyperlocal Product Portfolio by Shivam Aditya</div>
             </div>
           </a>
           <div className="location-selector">
@@ -202,7 +202,7 @@ function Layout({ children, cartItems, orderPlaced }) {
         <div style={{maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem'}}>
           <div>
             <h2 style={{fontSize: '2rem', fontWeight: 900, letterSpacing: '-1px', marginBottom: '1rem'}}>CravelNest</h2>
-            <p style={{color: '#999'}}>An Initiative by Aditya Shivam's World<br/>© 2026 CravelNest Technologies Pvt. Ltd</p>
+            <p style={{color: '#999'}}>A Hyperlocal Product Portfolio by Shivam Aditya<br/>© 2026 CravelNest Technologies Pvt. Ltd</p>
           </div>
           <div>
             <h3 style={{marginBottom: '1rem'}}>Company</h3>
@@ -326,8 +326,8 @@ function Home({ addToCart }) {
               </div>
             )}
           </div>
-          <h1>Aaj kya khaoge?<br/>Scene hum set karenge.</h1>
-          <p>From craving to checkout—Gwalior's finest restaurants, exclusive deals, and lightning-fast delivery.</p>
+          <h1>Crave Local.<br/>Delivered in Minutes.</h1>
+          <p>A hyperlocal food &amp; quick-commerce product portfolio by Shivam Aditya — from discovery to 21-minute checkout across Gwalior.</p>
           
           {/* Delivery Mode Toggle Pills */}
           <div className="delivery-mode-switcher">
